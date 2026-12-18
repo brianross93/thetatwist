@@ -2,15 +2,16 @@
 
 This repository gives an exact check of a cyclic theta-divisor construction.
 It examines Section 12 of Eyal Markman's *Secant sheaves and Weil classes on
-abelian varieties* ([arXiv:2509.23403v2](https://arxiv.org/abs/2509.23403)).
+abelian varieties* ([arXiv:2509.23403v2](https://arxiv.org/abs/2509.23403v2)).
 The calculation uses exact rational arithmetic.
 
 ## Proposed correction
 
-Other sections of the paper use this degree convention. Under this convention,
-the printed Section 12 object does not lie in the stated secant plane.
+We put $\mathcal O_X$ in degree zero. For every odd $d\ge 3$,
+the printed character misses the secant condition in degree two by
+$-4\Theta^2$. The normalization count affects only degree four.
 
-The proposed change is:
+The final twist changes as follows.
 
 $$
 \boxed{\mathcal O_X(\Theta)\longrightarrow\mathcal O_X(3\Theta)}.
@@ -39,7 +40,16 @@ theta-twist correction. The variable $n$ is the number of components. The
 variable $r$ is the partial-normalization length. The variable $t$ is the final
 integral theta twist.
 
-A comparison of coefficients gives
+The quickest check uses $m_k=k![x^k]\mathrm{ch}(K)$ with $x=[\Theta]$.
+Every rank-one character in the plane has $m_3=m_1m_2$. Here
+
+$$
+m_3-m_1m_2=4n(3-t).
+$$
+
+Thus the twist is forced as soon as $n>0$. See
+[the derivation and related work](PROOF.md#4-uniqueness-within-integral-theta-twists).
+Eliminating $n$ instead gives
 
 $$
 n=\frac{d+t^2}{2},\qquad (t-3)(t^2+d)=0.
@@ -64,26 +74,18 @@ $$
 
 ## Additional checks
 
-The program calculates exact rational results for each transformation in this
-list:
-
-- theta twists
-- dualization
-- shifts and cone reversal
-- translation
-- degree-zero line bundles
-- the Todd/Mukai convention
-- multiplication pullback
-- parameter relabeling
-- component counts
-- point-normalization counts
+The program computes the four twist and dual candidates exactly.
+It records the arguments for shifts, translation, degree-zero tensor
+products, the Todd convention, pullback and parameter changes as text.
+The independent finite-difference calculation starts with the intersection
+classes and solves for the twist before checking the full character.
 
 The degree-two equation gives two nondual line-twist candidates. Only the
 candidate with the additional $+2\Theta$ twist also satisfies the degree-three
 and degree-four equations. Dualization gives the related
 $\alpha-3\beta$ solution.
 
-The correction does not change this normalized characteristic class:
+The twist preserves the normalized characteristic class.
 
 $$
 \kappa(E)=\mathrm{ch}(E)
@@ -98,9 +100,14 @@ $$
 C_{ij}-3A_{ij}.
 $$
 
-The corrected class produces this secant-plane form. This result is a check of
-one consequence of the correction. It does not supply the Atiyah/evaluation
-map that the construction still needs.
+## What happens at a crossing
+
+An unnormalized transverse double point detects four independent directions
+in the Hodge kernel. Thus the corrected object fails the weaker injectivity
+condition in Question 11.4. For the prior proofs, the two local complexes,
+and a proposed argument detecting all six mixed directions for a smooth
+theta divisor and general translates, see [OBSTRUCTION.md](OBSTRUCTION.md).
+The Python certificate covers the character and contraction only.
 
 ## The separate $\alpha+\beta$ construction
 
@@ -123,7 +130,7 @@ realizes $\alpha+\beta$ exactly. It remains a separate construction.
 
 ## Reproduce the results
 
-These checks require only the Python standard library. Run these commands:
+These checks require only the Python standard library. Run the commands below from the repository root.
 
 ```bash
 PYTHONPATH=src python3 -m thetatwist --d 3
@@ -131,7 +138,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 Use this command to rebuild the committed JSON result and its SHA-256
-manifest:
+manifest.
 
 ```bash
 PYTHONPATH=src python3 -m thetatwist --d 3 --write-results results
@@ -141,6 +148,23 @@ PYTHONPATH=src python3 -m thetatwist --d 3 --write-results results
 [results/d3_certificate.json](results/d3_certificate.json) contains the
 generated machine result.
 
+Run the local fiber calculations separately with
+`PYTHONPATH=src python3 -m thetatwist.crossings`. In PowerShell, first set
+`$env:PYTHONPATH = "src"` and use `python` in place of `python3`, omitting
+the environment prefix.
+
+The [Lean 4 project](lean/ThetaTwist.lean) treats the polynomial part over
+the reals, starting from the inclusion-exclusion formula. With elan installed,
+run `cd lean`, `lake exe cache get`, then `lake build`. The geometric inputs,
+contraction and local obstruction are outside this formalization.
+
+## External attribution
+
+The-Anh Vu-Le's [Lean project report, §10](https://github.com/vltanh/lean4-markman25-hodge-abelian-fourfolds/blob/b36a3b9feb8f9808a85e6254ebdccaf98cb82535/REPORT.md#L719-L725)
+credits B. L. Ross and this repository for the correction. It records an
+independent calculation in the H8 archive and a recomputation by the project.
+See [REFERENCES.md](REFERENCES.md) for related work.
+
 ## Citation and license
 
 [CITATION.cff](CITATION.cff) contains the citation metadata. The repository
@@ -148,16 +172,14 @@ uses the [MIT License](LICENSE).
 
 ## Scope
 
-This repository verifies a Chern-character identity and its immediate
-Hodge-contraction consequences. It does not prove semiregularity. It does not
-give the Atiyah/evaluation map that the construction still needs. It does not
-prove a new case of the Hodge conjecture.
+The correction concerns the stated cyclic presentation. The local calculation
+tests the weakened hypothesis on that object. It does not decide the general
+deformation implication of Question 11.4 or prove a case of the Hodge conjecture.
 
 Cyclic divisor indexing does not define an effective cyclic group action
 without separate geometric data.
 
-Brian Ross prepared this work independently. He is a graduate student at the
-University of Oklahoma. This repository is not an institutional publication.
-It does not make a claim about the intent of the paper's author. It presents a
-proposed correction. It proves uniqueness among integral theta twists within
-the stated cyclic presentation.
+Brian L. Ross prepared the original coefficient correction independently.
+This is a personal project. The proposed correction makes no claim about
+the author's intent. The v0.2 additions include AI-assisted derivations
+and code. The proposed generic rank argument awaits independent review.
