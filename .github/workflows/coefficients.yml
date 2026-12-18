@@ -1,0 +1,30 @@
+name: Coefficient checks
+on:
+  push:
+    branches: [main, codex/theta-twist-v0.2]
+    paths: ['lean/**', '.github/workflows/coefficients.yml']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONPATH=src python3 -m unittest discover -s tests -v
