@@ -105,8 +105,8 @@ $$
 An unnormalized transverse double point detects four independent directions
 in the Hodge kernel. Thus the corrected object fails the weaker injectivity
 condition in Question 11.4. For the prior proofs, the two local complexes,
-and a proposed argument detecting all six mixed directions for a smooth
-theta divisor and general translates, see [OBSTRUCTION.md](OBSTRUCTION.md).
+and a proposed argument detecting all six mixed directions for general
+translates satisfying the intersection hypotheses, see [OBSTRUCTION.md](OBSTRUCTION.md).
 The Python certificate covers the character and contraction only.
 
 ## The separate $\alpha+\beta$ construction
@@ -182,4 +182,4 @@ without separate geometric data.
 Brian L. Ross prepared the original coefficient correction independently.
 This is a personal project. The proposed correction makes no claim about
 the author's intent. The v0.2 additions include AI-assisted derivations
-and code. The proposed generic rank argument awaits independent review.
+and code. The proposed generic rank argument awaits external review.

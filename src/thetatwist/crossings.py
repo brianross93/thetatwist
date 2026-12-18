@@ -58,7 +58,7 @@ def rank(rows):
 
 
 def shifted_frame():
-    """A conormal specialization in the incidence proof, not a theta sample."""
+    """An example of two jointly full-rank tests in linear algebra."""
     a, b, c, e = FRAME
     return b, tuple(x+y for x, y in zip(a, c)), e, tuple(x+2*y for x, y in zip(a, c))
 

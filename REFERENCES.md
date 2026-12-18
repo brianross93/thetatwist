@@ -27,6 +27,9 @@ the constructions in the papers and exact rational arithmetic.
 
 ## Evaluation and deformations
 
+- Ragnar-Olaf Buchweitz and Hubert Flenner,
+  [The global decomposition theorem for Hochschild (co-)homology of singular spaces via the Atiyah–Chern character](https://arxiv.org/abs/math/0606730),
+  Corollary 6.3.2 and §6.4, on semiregularity for perfect complexes.
 - Shengyuan Huang, [A note on a question of Markman](https://arxiv.org/abs/2011.10207),
   Theorems A and B, on HKR evaluation and semiregularity.
 - Daniel Huybrechts and Richard Thomas,

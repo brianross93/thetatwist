@@ -63,6 +63,16 @@ class CrossingTests(unittest.TestCase):
         self.assertEqual(rank(local_rows()), 4)
         self.assertEqual(rank(local_rows(separated=True)), 2)
 
+    def test_incidence_minors(self):
+        # Each determinant needs its own witness on the auxiliary incidence.
+        a, b, c, e = FRAME
+        first = local_rows()
+        for frame, separated in (((b, a, e, c), True), ((b, c, e, a), False)):
+            second = local_rows(frame, separated=separated)
+            self.assertEqual(rank(first + second), 6)
+            # At this repeated-translate specialization only one test works.
+            self.assertEqual(rank(first + local_rows(frame, separated=not separated)), 4)
+
     def test_two_points(self):
         first = local_rows()
         for separated in (True, False):
