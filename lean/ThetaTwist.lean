@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -15,7 +15,7 @@ private def diff (f : ℝ → ℝ) (t : ℝ) : ℝ := f t - f (t - 1)
 
 /-- k! times the x^k coefficient before the partial normalization.
 The successive differences account for intersections of 2, 3 and 4 divisors. -/
-def cyclic (n t : ℝ) (k : ℕ) : ℝ :=
+noncomputable def cyclic (n t : ℝ) (k : ℕ) : ℝ :=
   let f : ℝ → ℝ := fun s => s ^ k
   let g := diff (diff f)
   f t - n * g t + n * diff g t + n * (n - 5) / 2 * diff (diff g) t
@@ -76,3 +76,5 @@ theorem secant_iff (d n r t : ℝ) (hn : 0 < n) :
     refine ⟨?_, ?_, ?_⟩ <;> ring
 
 end ThetaTwist
+
+#print axioms ThetaTwist.secant_iff
