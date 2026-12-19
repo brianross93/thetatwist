@@ -158,6 +158,14 @@ the reals, starting from the inclusion-exclusion formula. With elan installed,
 run `cd lean`, `lake exe cache get`, then `lake build`. The geometric inputs,
 contraction and local obstruction are outside this formalization.
 
+## Product towers at $d=3$
+
+The [research note and scripts](experiments/towers/README.md) study a separate
+family on products of four elliptic curves. At absolute multiplicity at most
+ten, six vectors survive the character and extension tests. The note proposes
+a trace argument excluding those six and examines where it stops at five
+point factors. The optional search uses SymPy and NetworkX.
+
 ## External attribution
 
 The-Anh Vu-Le's [Lean project report, §10](https://github.com/vltanh/lean4-markman25-hodge-abelian-fourfolds/blob/b36a3b9feb8f9808a85e6254ebdccaf98cb82535/REPORT.md#L719-L725)
