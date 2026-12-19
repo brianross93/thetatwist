@@ -184,7 +184,7 @@ $$
  h^3(L^\vee\otimes R(D))=5\cdot5\cdot1\cdot1=25.
 $$
 
-At $(2,2)$ it is zero. The missing test is whether a class in this 25-dimensional group can actually arise from the map $h$ and then contribute to the trace through $\delta$. The calculation concerns the twisted row group, not the dimension of the obstruction space for $F$. It does not certify a rank-twelve object. In particular, minimizing the character residual gives no information to distinguish these two vectors.
+At $(2,2)$ it is zero. The [five-point follow-up](FIVE_POINTS.md) realizes every value of this twisted row as the attachments vary. The return map in that construction vanishes. It also gives two further exclusions and identifies which cases remain open. The calculation concerns the twisted row group, not the dimension of the obstruction space for $F$. It does not certify a rank-twelve object. In particular, minimizing the character residual gives no information to distinguish these two vectors.
 
 ## Reproduce the finite checks
 
@@ -194,6 +194,7 @@ Use Python 3.11 or later in a virtual environment. Run from the repository root.
 python -m pip install sympy networkx
 python experiments/towers/pruning.py
 python experiments/towers/verify.py
+python experiments/towers/check79.py
 ```
 
 [pruning.py](pruning.py) lists the six vectors and checks the full character through bound ten. [verify.py](verify.py) repeats the enumeration with two pivot choices through bound twelve and checks the counts, slope transformations, numerical inequalities and displayed dimension. Run with assertions enabled. Neither script proves the geometric argument in Sections 4 and 5.
