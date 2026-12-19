@@ -136,9 +136,45 @@ def secant_membership(character: Character, d: int) -> dict[str, object]:
     }
 
 
+def koszul_character(n: int, r: int, t: int) -> Character:
+    """Expand the intersection classes directly, independently of the quartic."""
+    if n < 6 or r < 0:
+        raise ValueError("expected n >= 6 and r >= 0")
+    # e^(tx) (1 - n u^2 + n u^3 + n(n-5) u^4/2) - r [pt],
+    # u = 1 - e^(-x).  Each inner sum is a finite difference.
+    weights = ((0, 1), (2, -n), (3, n), (4, n * (n - 5) // 2))
+    return _character(
+        Fraction(
+            sum(weight * (-1)**j * math.comb(k, j) * (t - j)**i
+                for k, weight in weights for j in range(k + 1))
+            - (r if i == 4 else 0),
+            math.factorial(i),
+        )
+        for i in range(5)
+    )
+
+
+def _secant_defect(c: Character) -> Fraction:
+    """m3 - m1*m2 for a rank-one character in factorial coordinates."""
+    return 6 * c[3] - 2 * c[1] * c[2]
+
+
+def derive_twist(n: int, r: int) -> int:
+    """Recover the root of the affine defect from the original intersection data."""
+    # Under a twist t, the defect changes by 2t (m2 - m1^2).
+    base = koszul_character(n, r, 0)
+    slope = 2 * (2 * base[2] - base[1]**2)
+    if not slope:
+        raise ArithmeticError("the defect does not determine a unique twist")
+    root = -_secant_defect(base) / slope
+    if root.denominator != 1:
+        raise ArithmeticError("the required twist is not integral")
+    return root.numerator
+
+
 def unique_repair(d: int = 3) -> dict[str, object]:
     n_printed, r_printed = printed_parameters(d)
-    t = 3
+    t = derive_twist(n_printed, r_printed)
     n_required = Fraction(d + t * t, 2)
     r_required = (
         t**4
@@ -148,8 +184,10 @@ def unique_repair(d: int = 3) -> dict[str, object]:
         - 110 * n_required
         - d**2
     )
-    corrected = corrected_character(d)
-    expected = secant_character(d, 3)
+    corrected = koszul_character(n_printed, r_printed, t)
+    expected = secant_character(d, t)
+    if corrected != presentation_character(n_printed, r_printed, t):
+        raise ArithmeticError("independent expansions disagree")
     return {
         "degree2_constraint": "n=(d+t^2)/2",
         "degree3_factorization": "(t-3)(t^2+d)=0",
@@ -330,7 +368,7 @@ def write_results(directory: str | Path, d: int = 3) -> dict[str, Path]:
     certificate_path = output / f"d{d}_certificate.json"
     certificate_path.write_text(
         json.dumps(certificate(d), indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
     manifest_path = output / "manifest.json"
     manifest = {
@@ -345,6 +383,6 @@ def write_results(directory: str | Path, d: int = 3) -> dict[str, Path]:
     }
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
     return {"certificate": certificate_path, "manifest": manifest_path}
