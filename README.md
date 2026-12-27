@@ -5,6 +5,22 @@ It examines Section 12 of Eyal Markman's *Secant sheaves and Weil classes on
 abelian varieties* ([arXiv:2509.23403v2](https://arxiv.org/abs/2509.23403)).
 The calculation uses exact rational arithmetic.
 
+## Geometric obstruction notes
+
+Both notes by B. L. Ross study whether semiregularity is injective on the
+image of Hochschild evaluation. They are open for independent review.
+
+- [Rank 18 for the cyclic theta complex](notes/Rank-18-Obstruction.md)
+  computes the evaluation rank for the corrected Section 12 complex under
+  the stated transversality hypotheses. The Hodge contraction has rank 12.
+  The six additional directions give a defect of 6 for every choice of the
+  prescribed number of separated nodes.
+- [A vertical obstruction at d = 3](notes/Vertical-Atiyah-Obstruction.md)
+  is a working draft about a different family of rank-two bundles on
+  $E\times B$. Under the specified determinant, Chern class and regular
+  section hypotheses, it proposes evaluation rank at least 15 for a
+  Hodge contraction of rank 12. Existence of such a bundle is assumed.
+
 ## Proposed correction
 
 Other sections of the paper use this degree convention. Under this convention,
@@ -98,9 +114,8 @@ $$
 C_{ij}-3A_{ij}.
 $$
 
-The corrected class produces this secant-plane form. This result is a check of
-one consequence of the correction. It does not supply the Atiyah/evaluation
-map that the construction still needs.
+The witness lies in the Hodge kernel. The [rank 18 note](notes/Rank-18-Obstruction.md)
+explains why it has nonzero Atiyah evaluation on the corrected cyclic complex.
 
 ## The separate $\alpha+\beta$ construction
 
@@ -123,11 +138,12 @@ realizes $\alpha+\beta$ exactly. It remains a separate construction.
 
 ## Reproduce the results
 
-These checks require only the Python standard library. Run these commands:
+The following checks use the Python standard library.
 
 ```bash
 PYTHONPATH=src python3 -m thetatwist --d 3
 PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 checks/rank18.py
 ```
 
 Use this command to rebuild the committed JSON result and its SHA-256
@@ -141,6 +157,12 @@ PYTHONPATH=src python3 -m thetatwist --d 3 --write-results results
 [results/d3_certificate.json](results/d3_certificate.json) contains the
 generated machine result.
 
+[checks/rank18.py](checks/rank18.py) checks the local matrices, Hodge
+blocks and node counts for $d=3$ and $d=15$. The appendix to the
+[vertical draft](notes/Vertical-Atiyah-Obstruction.md) includes a separate
+Python script that requires SymPy. Both scripts check finite calculations.
+The geometric arguments are in the notes.
+
 ## Citation and license
 
 [CITATION.cff](CITATION.cff) contains the citation metadata. The repository
@@ -148,15 +170,14 @@ uses the [MIT License](LICENSE).
 
 ## Scope
 
-This repository verifies a Chern-character identity and its immediate
-Hodge-contraction consequences. It does not prove semiregularity. It does not
-give the Atiyah/evaluation map that the construction still needs. It does not
-prove a new case of the Hodge conjecture.
+The proposed twist correction determines the Chern character. The two
+obstruction notes concern specific objects and the weak injectivity
+hypothesis in Markman's Question 11.4. Neither settles the Hodge conjecture.
 
 Cyclic divisor indexing does not define an effective cyclic group action
 without separate geometric data.
 
-Brian Ross prepared this work independently. He is a graduate student at the
+Brian Ross prepared the original calculation independently. He is a graduate student at the
 University of Oklahoma. This repository is not an institutional publication.
 It does not make a claim about the intent of the paper's author. It presents a
 proposed correction. It proves uniqueness among integral theta twists within

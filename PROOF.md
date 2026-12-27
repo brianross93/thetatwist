@@ -174,9 +174,8 @@ $$
 
 The second expression is the expected secant-plane witness.
 
-These results describe only the Hodge-side contraction.
-
-The Section 12 theta-cycle still requires its own
-$HT^2\to\mathrm{Ext}^2$ Atiyah/evaluation computation.
-
-The geometrically different $W_2$ construction does not supply this map.
+These results describe the Hodge contraction. For the corrected Section 12
+complex $F$, the [rank 18 note](notes/Rank-18-Obstruction.md) computes
+$HT^2(X)\to\operatorname{Ext}^2_X(F,F)$ under its stated hypotheses.
+It explains why the six mixed witnesses have independent images under
+evaluation. The $W_2$ construction is geometrically distinct.
