@@ -7,9 +7,18 @@ The calculation uses exact rational arithmetic.
 
 ## Geometric obstruction notes
 
-Both notes by B. L. Ross study whether semiregularity is injective on the
-image of Hochschild evaluation. They are open for independent review.
+These notes study whether semiregularity is injective on the image of
+Hochschild evaluation.
 
+- [Rank 18 and partial normalizations](notes/Partial-Normalizations.md)
+  extends the cyclic calculation to every choice of separated crossings and
+  every integral theta twist under the stated transversality hypotheses.
+  Evaluation has rank 18 throughout. Its composite with semiregularity drops
+  from rank 18 to 12 exactly when $(d+9)(2d-1)$ crossings are separated.
+  The paper also gives a graph criterion and a second construction of the
+  $d=3$ character using two disjoint three-edge stars.
+  [rStation published version 1](https://rstation.ai/problems/hodge_conjecture/papers/333/v1)
+  on 28 December 2026 as Hodge paper 333 by u/theta_twist and B. L. Ross.
 - [Rank 18 for the cyclic theta complex](notes/Rank-18-Obstruction.md)
   computes the evaluation rank for the corrected Section 12 complex under
   the stated transversality hypotheses. The Hodge contraction has rank 12.
@@ -144,6 +153,7 @@ The following checks use the Python standard library.
 PYTHONPATH=src python3 -m thetatwist --d 3
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 python3 checks/rank18.py
+python3 checks/partial_normalizations.py
 ```
 
 Use this command to rebuild the committed JSON result and its SHA-256
@@ -158,9 +168,13 @@ PYTHONPATH=src python3 -m thetatwist --d 3 --write-results results
 generated machine result.
 
 [checks/rank18.py](checks/rank18.py) checks the local matrices, Hodge
-blocks and node counts for $d=3$ and $d=15$. The appendix to the
+blocks and node counts for $d=3$ and $d=15$.
+[checks/partial_normalizations.py](checks/partial_normalizations.py)
+checks all 4,186 combinations of graph, separation count and twist in the
+five examples in [Section 8](notes/Partial-Normalizations.md#8-examples-and-scope)
+for twists $k=0,3$. The appendix to the
 [vertical draft](notes/Vertical-Atiyah-Obstruction.md) includes a separate
-Python script that requires SymPy. Both scripts check finite calculations.
+Python script that requires SymPy. The scripts check finite calculations.
 The geometric arguments are in the notes.
 
 ## Citation and license
@@ -170,9 +184,10 @@ uses the [MIT License](LICENSE).
 
 ## Scope
 
-The proposed twist correction determines the Chern character. The two
+The proposed twist correction determines the Chern character. The
 obstruction notes concern specific objects and the weak injectivity
-hypothesis in Markman's Question 11.4. Neither settles the Hodge conjecture.
+hypothesis in Markman's Question 11.4. These results do not settle the
+Hodge conjecture.
 
 Cyclic divisor indexing does not define an effective cyclic group action
 without separate geometric data.
